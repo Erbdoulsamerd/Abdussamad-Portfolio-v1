@@ -21,6 +21,7 @@ export const site = {
     a second path that also counts as current: the case studies under /work. */
 export const nav: readonly { label: string; href: string; match?: string }[] = [
   { label: 'Work', href: '/', match: '/work' },
+  { label: 'Playground', href: '/playground' },
   { label: 'About', href: '/about' },
 ];
 

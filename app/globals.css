@@ -842,3 +842,53 @@ html.preloaded .pre { display: none; }
 .nextp-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; }
 /* the bar is the only cue that the next project is about to take over */
 .nextp-bar i { transition: transform .12s linear; }
+
+/* ---------- PLAYGROUND ---------- */
+.play-intro {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: clamp(16px, 2vw, 32px) var(--gut);
+  padding-top: clamp(120px, 13vw, 200px); padding-bottom: clamp(30px, 4vw, 56px);
+}
+.play-intro .mega { text-transform: uppercase; }
+.play-intro .lead { max-width: min(30ch, 100%); }
+
+.tool { padding-bottom: var(--pad-y); scroll-margin-top: 80px; }
+.tool-stage {
+  position: relative; overflow: hidden; aspect-ratio: 16/9;
+  background: var(--bg-inset); border: 1px solid var(--rule);
+}
+.tool-stage img, .tool-stage video, .tool-stage iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0;
+}
+.tool-cover { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tool-cover:focus-visible { outline-offset: -6px; }
+/* Sits on pictures, not on the page, so it keeps one look in both themes. */
+.tool-chip {
+  position: absolute; right: clamp(12px, 1.6vw, 22px); bottom: clamp(12px, 1.6vw, 22px);
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 40px;
+  font-family: var(--f-label); font-size: .85rem; font-weight: 500;
+  background: var(--c-ink); color: var(--c-paper);
+  border: 1px solid color-mix(in srgb, var(--c-paper) 28%, transparent);
+  transition: background var(--d-fast) var(--e-out), color var(--d-fast) var(--e-out);
+}
+.tool-chip:hover, .tool-cover:hover .tool-chip { background: var(--accent); color: var(--accent-fg); }
+
+.tool-info {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px var(--gut); margin-top: clamp(22px, 3vw, 40px);
+}
+.tool-info .lead { margin-top: 10px; color: var(--fg-2); }
+.tool-facts { margin-top: clamp(22px, 2.4vw, 32px); border-top: 1px solid var(--rule); }
+.tool-facts > div {
+  display: grid; grid-template-columns: minmax(92px, 1fr) 3fr; gap: 16px;
+  padding: 11px 0; border-bottom: 1px solid var(--rule);
+}
+.tool-facts dt { color: var(--fg-2); }
+.tool-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(22px, 2.4vw, 32px); }
+
+/* The live build needs height for its own controls. Close moves to the top left:
+   Wired Glass keeps its player top right and its control bar along the bottom. */
+.tool-stage.is-live .tool-chip { right: auto; bottom: auto; left: clamp(12px, 1.6vw, 22px); top: clamp(12px, 1.6vw, 22px); }
+@media (max-width: 760px) {
+  .tool-stage.is-live { aspect-ratio: auto; height: 78svh; }
+}
