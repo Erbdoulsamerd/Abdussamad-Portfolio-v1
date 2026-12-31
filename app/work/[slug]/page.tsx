@@ -52,7 +52,7 @@ export default async function CaseStudy({ params }: Params) {
   const chapters = [
     ...p.sections.map((s) => ({ id: s.id, label: s.eyebrow })),
     ...(p.compare ? [{ id: 'plan-compare', label: 'The Plan' }] : []),
-    { id: 'palette', label: 'Palette' },
+    ...(!p.hidePalette ? [{ id: 'palette', label: 'Palette' }] : []),
     { id: 'spaces', label: 'The Work' },
     ...(p.process ? [{ id: 'process', label: 'Process' }] : []),
   ];
@@ -184,19 +184,21 @@ export default async function CaseStudy({ params }: Params) {
       ) : null}
 
       {/* ── PALETTE ──────────────────────────────────────────── */}
-      <section className="cs-sec wrap rule-t" id="palette">
-        <div className="cs-2col wide-r" style={{ marginBottom: 'clamp(30px,4vw,52px)' }}>
-          <h2 className="lg">
-            <LineMask lines={['The palette.']} />
-          </h2>
-          <Reveal as="p" className="body-2">
-            {p.paletteNote} Click any swatch to copy its value.
+      {!p.hidePalette ? (
+        <section className="cs-sec wrap rule-t" id="palette">
+          <div className="cs-2col wide-r" style={{ marginBottom: 'clamp(30px,4vw,52px)' }}>
+            <h2 className="lg">
+              <LineMask lines={['The palette.']} />
+            </h2>
+            <Reveal as="p" className="body-2">
+              {p.paletteNote} Click any swatch to copy its value.
+            </Reveal>
+          </div>
+          <Reveal>
+            <Swatches palette={p.palette} />
           </Reveal>
-        </div>
-        <Reveal>
-          <Swatches palette={p.palette} />
-        </Reveal>
-      </section>
+        </section>
+      ) : null}
 
       {/* ── GALLERY ──────────────────────────────────────────── */}
       <section className="cs-sec wrap rule-t" id="spaces">

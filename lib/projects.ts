@@ -2,9 +2,12 @@ export type Shot = {
   src: string;
   alt: string;
   caption: string;
+  type?: 'image' | 'video';
+  /** the still shown for a video */
+  poster?: string;
   /** 12-column span + aspect ratio, e.g. { span: 8, ratio: '4/3' } */
   span: 4 | 6 | 8 | 12;
-  ratio: '4/3' | '3/4' | '16/9' | '1/1';
+  ratio: '4/3' | '3/4' | '16/9' | '1/1' | '3/2' | '4/5' | '9/16';
 };
 
 export type Swatch = { name: string; hex: string };
@@ -46,6 +49,7 @@ export type Project = {
   /** optional plan-vs-render comparison */
   compare?: { before: string; beforeAlt: string; after: string; afterAlt: string; beforeLabel: string; afterLabel: string };
   process?: Shot[];
+  hidePalette?: boolean;
   published: boolean;
 };
 
@@ -53,6 +57,10 @@ const GK = (n: string, ext: 'jpg' | 'png' = 'jpg') => `/assets/img/gk/${n}.${ext
 const AA = (n: string) => `/assets/img/aadil/${n}.jpg`;
 const EN = (n: string) => `/assets/img/enlira/${n}.jpg`;
 const YS = (n: string) => `/assets/img/ysi/${n}.jpg`;
+const RP = (n: string, ext: 'jpg' | 'mp4' = 'jpg') => `/assets/img/ramp/${n}.${ext}`;
+const RC = (n: string) => RP(`case/${n}`);
+const IN = (n: string) => `/assets/img/insignia/case/${n}.jpg`;
+const MO = (n: string) => `/assets/img/mooovas/${n}.jpg`;
 
 export const projects: Project[] = [
   /* ───────────────────────────── GIDAN KASA ───────────────────────────── */
@@ -343,8 +351,88 @@ export const projects: Project[] = [
     published: true,
   },
   {
-    slug: 'ysi',
+    slug: 'ramp-project',
     index: '04',
+    title: 'Ramp Project',
+    strap: 'A skate ramp built for community',
+    year: '2025',
+    place: 'Community',
+    tags: ['Physical Build', 'Community', 'Culture'],
+    cover: RC('panel'),
+    coverAlt: 'A carpenter lifting a cut ramp panel in a Kano workshop while a boy watches',
+    hero: RC('fixing'),
+    heroAlt: 'A carpenter working on a curved ramp panel in a Kano workshop while a boy watches',
+    lede:
+      'A skateboard ramp made for Kano’s skate community: a physical object, a gathering point and a way to build culture from the ground up.',
+    accent: '#F0A04C',
+    accentFg: '#1E1E18',
+    meta: [
+      { label: 'Project', value: 'Ramp Project' },
+      { label: 'Category', value: 'Community infrastructure' },
+      { label: 'Scope', value: 'Physical build · documentation · culture' },
+      { label: 'Year', value: '2025' },
+      { label: 'Location', value: 'Kano, Nigeria' },
+    ],
+    sections: [
+      {
+        id: 'intent',
+        eyebrow: 'Intent',
+        heading: ['A ramp for', 'the people', 'who skate here.'],
+        body: [
+          'Flint™ had already been part of Kano’s skate community, but the culture needed a place to land. The Ramp Project began with one simple decision: if the infrastructure does not exist, build the first thing that makes it possible.',
+          'The project is about more than an obstacle. It is about creating a meeting point, a test site and a tangible expression of the energy already moving through the city.',
+        ],
+        quote: 'Don’t just talk about the culture. Build for it.',
+        notes: [
+          { key: '01', text: 'Start with the need: skateable, durable and welcoming.' },
+          { key: '02', text: 'Build from the materials and skills available locally.' },
+          { key: '03', text: 'Let the structure be useful to the community, not just a visual gesture.' },
+        ],
+      },
+      {
+        id: 'build',
+        eyebrow: 'Build',
+        heading: ['Measured,', 'cut,', 'tested.'],
+        body: [
+          'We translated the idea into the geometry of a ramp, working through dimensions, angles and structure before a single piece of wood was cut. The build process was intentionally hands-on: measure, cut, assemble, test, adjust.',
+          'A ramp is not finished because it looks like a ramp. It is finished when it is skated, adjusted and trusted by the people who use it.',
+        ],
+      },
+      {
+        id: 'community',
+        eyebrow: 'Community',
+        heading: ['More than', 'just a ramp.'],
+        body: [
+          'The ramp became a reason for people to gather, a place to learn, and a symbol of what Flint™ wants to make possible. It is a physical answer to the question: where does the culture go?',
+          'This project is less about the object and more about the conditions it creates: a point of arrival, a place for events, and a simple invitation for more people to participate.',
+        ],
+      },
+    ],
+    palette: [
+      { name: 'Plywood', hex: '#D6A25D' },
+      { name: 'Steel', hex: '#4B4B50' },
+      { name: 'Concrete', hex: '#B9B4A7' },
+      { name: 'Dust', hex: '#C9B59A' },
+      { name: 'Sky', hex: '#7DA7D9' },
+    ],
+    paletteNote:
+      'The palette is drawn from the build itself: timber, steel, concrete and the sky that frames the ramp.',
+    shots: [
+      { src: RC('template'), alt: 'Two people marking the curve of the ramp on a paper template, with a tape measure, in an open-air timber workshop', caption: '01 · Marking out the curve', span: 12, ratio: '16/9' },
+      { src: RC('cutting'), alt: 'A carpenter leaning over a workbench, holding a curved wooden side panel', caption: '02 · Shaping a side panel', span: 6, ratio: '16/9' },
+      { src: RC('fixing'), alt: 'A carpenter working on a curved wooden panel while a boy watches', caption: '03 · At the bench', span: 6, ratio: '16/9' },
+      { src: RC('panel'), alt: 'A carpenter lifting a cut panel in the workshop while a boy watches', caption: '04 · A cut panel', span: 12, ratio: '16/9' },
+      { src: RP('70C7EBF6-2AD5-4EBF-900E-0F87DDCAE4E3', 'mp4'), alt: 'Clip of a timber yard stacked with pallets, framed as a teaser for Skatemania 2.0', caption: '05 · Timber yard, Skatemania teaser', span: 4, ratio: '9/16', type: 'video', poster: RC('yard-poster') },
+      { src: RC('paint'), alt: 'A hand holding a can of red spray paint above a wooden pallet', caption: '06 · Paint', span: 4, ratio: '9/16' },
+      { src: RP('7D3EF941-4E99-4273-8CCB-CF0FF96265D1', 'mp4'), alt: 'Clip of a rooftop with stacks of yellow foam under a bright sky', caption: '07 · On the rooftop', span: 4, ratio: '9/16', type: 'video', poster: RC('rooftop-poster') },
+    ],
+    hidePalette: true,
+    published: true,
+  },
+
+  {
+    slug: 'ysi',
+    index: '05',
     title: 'YSI',
     strap: 'Find talent. Build talent.',
     year: '2026',
@@ -481,6 +569,200 @@ export const projects: Project[] = [
       { src: YS('staff-racing'), alt: 'Mock-up of a green staff shirt reading Head of Horse Racing in gold', caption: '18 · Staff, horse racing', span: 4, ratio: '4/3' },
       { src: YS('finale-stage'), alt: 'Mock-up of the Grand Finale stage in blue and navy in front of the main stand', caption: '19 · Finale stage, mock-up', span: 6, ratio: '1/1' },
       { src: YS('finale-wide'), alt: 'Mock-up of the Abuja stadium with roof banners, upper-tier band, flags and stage in place', caption: '20 · National Stadium, mock-up', span: 6, ratio: '1/1' },
+    ],
+    published: true,
+  },
+
+  {
+    slug: 'insignia',
+    index: '06',
+    title: 'Insignia',
+    strap: 'Building spaces. Curating experiences.',
+    year: '2025',
+    place: 'Real estate',
+    tags: ['Brand Identity', 'Sub-brands', 'Guidelines'],
+    cover: IN('caps'),
+    coverAlt: 'Two plum caps carrying the Insignia wordmark, seen from the front and the back',
+    hero: IN('tote'),
+    heroAlt: 'Mock-up of a plum and cream Insignia tote bag lying on sunlit rock',
+    lede:
+      'Insignia Properties is a design-first real estate company with six businesses under it. I designed one identity that holds all of them, and the guide that keeps it together.',
+    accent: '#C94F7C',
+    accentFg: '#12000F',
+    meta: [
+      { label: 'Project', value: 'Insignia Properties' },
+      { label: 'Sector', value: 'Real estate' },
+      { label: 'Scope', value: 'Identity · Sub-brands · Guidelines' },
+      { label: 'Typefaces', value: 'Aeonik · Authology' },
+      { label: 'Year', value: '2025' },
+    ],
+    sections: [
+      {
+        id: 'intent',
+        eyebrow: 'Intent',
+        heading: ['Six businesses', 'that had to read', 'as one.'],
+        body: [
+          'Insignia Properties is a women-led real estate company working in Abuja and Kaduna. It does not only build. Under the parent name sit six businesses that refurbish, construct, furnish, upcycle, plant and advise.',
+          'Six separate logos would have made six strangers. A single logo with no room to move would have hidden what each business does. The identity needed a parent that stays put, and a clear place for each of the others to stand beside it.',
+        ],
+        notes: [
+          { key: 'Habifix', text: 'Refurbishment and retrofit' },
+          { key: 'Formahaus', text: 'Construction management and delivery' },
+          { key: 'Dwella', text: 'Interior design' },
+          { key: 'Flip', text: 'Upcycling and décor' },
+          { key: 'Bloomar', text: 'Gardens and landscape' },
+          { key: 'Sync', text: 'Strategy and procurement' },
+        ],
+      },
+      {
+        id: 'mark',
+        eyebrow: 'The Mark',
+        heading: ['Two towers,', 'side by side.'],
+        body: [
+          'The wordmark opens with two upright bars, one a little shorter than the other. They are two towers standing next to each other, and they are also the way into the name. Lifted out on their own, they become the icon.',
+          'Each business keeps the full wordmark and adds its own name in a small label underneath, with a colour of its own. The parent is always the first thing read.',
+        ],
+        quote: 'The parent never changes. Only the label and the colour do.',
+      },
+      {
+        id: 'pattern',
+        eyebrow: 'Pattern',
+        heading: ['Drawn like', 'a floor plan.'],
+        body: [
+          'The bars and corners of the mark grow into two shapes, the Tower and the Pinnacle. Set on a grid, they make blocks and right angles that look like a plan seen from above. They hold photographs, frame headlines and fill the edge of a letterhead.',
+          'On narrow things, such as a flag or a bottle, the wordmark turns to run upwards. The guide allows it only where the horizontal version will not fit.',
+        ],
+      },
+      {
+        id: 'guide',
+        eyebrow: 'The Guide',
+        heading: ['Eighty pages,', 'so nobody', 'has to guess.'],
+        body: [
+          'The system was written down in an 80-page guide. It covers the logo, type, colour, shape, pattern, grid, photography, social media, stationery, merchandise and outdoor advertising, with examples of what to do and what to avoid.',
+        ],
+      },
+    ],
+    palette: [
+      { name: 'Plum', hex: '#3C0031' },
+      { name: 'Vivid Orange', hex: '#FF6B35' },
+      { name: 'Golden Apricot', hex: '#FFC04F' },
+      { name: 'Raspberry Rose', hex: '#C94F7C' },
+      { name: 'Deep Teal', hex: '#024B4F' },
+      { name: 'Muted Bronze', hex: '#8C6A2B' },
+      { name: 'Bright Royal Blue', hex: '#2F6BFF' },
+    ],
+    paletteNote:
+      'Plum belongs to the parent. The other six each belong to one of the businesses.',
+    shots: [
+      { src: IN('wall'), alt: 'Mock-up of the Insignia wordmark in raised white letters on a timber office wall', caption: '01 · Office wall', span: 6, ratio: '4/3' },
+      { src: IN('flags'), alt: 'Mock-up of two plum street flags with the Insignia wordmark running upwards beneath a white geometric pattern', caption: '02 · Street flags', span: 6, ratio: '4/3' },
+      { src: IN('sub-brands'), alt: 'Six coloured tiles, each with the Insignia wordmark and a label for Habifix, Dwella, Flip, Bloomar, Sync or Formahaus', caption: '03 · The six businesses', span: 6, ratio: '3/2' },
+      { src: IN('patterns'), alt: 'Six square patterns made of plum blocks and corners on off-white', caption: '04 · Patterns', span: 6, ratio: '3/2' },
+      { src: IN('stationery'), alt: 'Mock-up of Insignia stationery laid out on grey: letterhead, envelopes, cards, flyer, pencil and mug', caption: '05 · Stationery', span: 6, ratio: '4/3' },
+      { src: IN('envelopes'), alt: 'Mock-up of two plum envelopes with white blocks across the flap and front', caption: '06 · Envelopes', span: 6, ratio: '4/3' },
+      { src: IN('cards'), alt: 'Mock-up of the Insignia business card, plum on the front and white on the back, on concrete', caption: '07 · Business cards', span: 6, ratio: '3/2' },
+      { src: IN('letterhead'), alt: 'Mock-up of a sample Insignia letter in front of a plum document envelope', caption: '08 · Letterhead', span: 6, ratio: '3/2' },
+      { src: IN('billboard'), alt: 'Mock-up of a billboard on a fence, with the word Luxury stepping around plum corners beside a photograph of a lobby', caption: '09 · Fence billboard', span: 6, ratio: '4/3' },
+      { src: IN('key-tags'), alt: 'Mock-up of three key tags in orange, plum and teal, each with its own block pattern', caption: '10 · Key tags', span: 6, ratio: '4/3' },
+      { src: IN('caps'), alt: 'Mock-up of two plum caps carrying the Insignia wordmark, seen from the front and the back', caption: '11 · Caps', span: 6, ratio: '3/2' },
+      { src: IN('tote'), alt: 'Mock-up of a plum and cream tote bag on rock, reading Building Spaces, Curating Experiences', caption: '12 · Tote', span: 6, ratio: '3/2' },
+      { src: IN('mugs'), alt: 'Mock-up of a blue mug lying beside an upright plum mug, both with the Insignia wordmark', caption: '13 · Mugs', span: 4, ratio: '4/3' },
+      { src: IN('bottle'), alt: 'Mock-up of a plum sports bottle with the wordmark running upwards between white blocks', caption: '14 · Bottle', span: 4, ratio: '4/3' },
+      { src: IN('shirt'), alt: 'Mock-up of a plum short-sleeved shirt with tonal blocks and a small wordmark on the chest', caption: '15 · Shirt', span: 4, ratio: '4/3' },
+    ],
+    published: true,
+  },
+
+  {
+    slug: 'mooovas',
+    index: '07',
+    title: 'Mooovas',
+    strap: 'You pack. We mooove.',
+    year: '2026',
+    place: 'Moving',
+    tags: ['Brand Identity', 'Art Direction', 'Social Design'],
+    cover: MO('boxes'),
+    coverAlt: 'A mover hidden behind a tall stack of boxes, with the Mooovas wordmark across the middle',
+    hero: MO('truck'),
+    heroAlt: 'Mock-up of a moving truck in electric blue with the Mooovas wordmark along its side',
+    lede:
+      'A moving brand with a little more mooove. The identity is bright, bouncy and easy to spot, made to turn a stressful day into the start of something new.',
+    accent: '#FF6C48',
+    accentFg: '#000B57',
+    meta: [
+      { label: 'Project', value: 'Mooovas' },
+      { label: 'Sector', value: 'Moving and relocation' },
+      { label: 'Scope', value: 'Identity · Art direction · Social' },
+      { label: 'Year', value: '2026' },
+    ],
+    sections: [
+      {
+        id: 'intent',
+        eyebrow: 'Intent',
+        heading: ['Moving house,', 'without the dread.'],
+        body: [
+          'Moving is usually associated with stress, boxes, logistics and a long list of things to do. Mooovas takes a different approach. It turns moving into something energetic and optimistic, full of new-place energy.',
+          'The identity was built to feel bubbly, happy and contemporary, with enough personality to connect with Gen Z while staying approachable to millennials.',
+        ],
+        quote: 'New place. New energy. Let’s mooove.',
+      },
+      {
+        id: 'name',
+        eyebrow: 'The Name',
+        heading: ['Movers,', 'with room', 'to roll.'],
+        body: [
+          'The name plays on movers, and on the idea of going from one place to another. That idea became the foundation for everything after it: movement, rhythm and a sense that something exciting is about to happen.',
+          'The rounded letters do most of the work. They grow, repeat and fade. In one piece some of them step aside completely, and a box, a wrapped mug or a vase takes their place.',
+        ],
+      },
+      {
+        id: 'voice',
+        eyebrow: 'The Voice',
+        heading: ['It talks like', 'the friend', 'with the van.'],
+        body: [
+          'The lines are short and a little cheeky. Each one starts from something people really worry about on moving day, then takes the weight off it.',
+        ],
+        notes: [
+          { key: '01', text: 'That sofa ain’t moooving itself.' },
+          { key: '02', text: 'Your PC’s coming with you.' },
+          { key: '03', text: 'Moving in with your bestie?' },
+          { key: '04', text: 'You pack. We panic-lift.' },
+        ],
+      },
+      {
+        id: 'direction',
+        eyebrow: 'Direction',
+        heading: ['Loud colour,', 'quiet layouts.'],
+        body: [
+          'Electric blue, coral and yellow carry the energy, so the layouts do not have to. Most pieces are one line, one picture and one flat field of colour.',
+          'The result is young without feeling childish, and playful without losing clarity. It holds together on a phone, on a station screen and along the side of a truck.',
+        ],
+      },
+    ],
+    palette: [
+      { name: 'Electric Blue', hex: '#00139E' },
+      { name: 'Navy', hex: '#000B57' },
+      { name: 'Coral', hex: '#FF6C48' },
+      { name: 'Yellow', hex: '#FFD16A' },
+      { name: 'Amber', hex: '#FFC135' },
+      { name: 'Pale Blue', hex: '#A3B5CB' },
+    ],
+    paletteNote: 'Every colour is flat and full strength. Navy does the reading, and the rest bring the noise.',
+    shots: [
+      { src: MO('truck'), alt: 'Mock-up of a moving truck in electric blue with the Mooovas wordmark along its side', caption: '01 · The truck', span: 12, ratio: '3/2' },
+      { src: MO('sizes'), alt: 'The Mooovas wordmark in navy on yellow, repeated at five sizes', caption: '02 · The wordmark', span: 4, ratio: '4/5' },
+      { src: MO('swap'), alt: 'The wordmark repeated in yellow on coral, with letters swapped for boxes, a wrapped mug, a plate and a vase', caption: '03 · Packed letters', span: 4, ratio: '4/5' },
+      { src: MO('fade'), alt: 'The wordmark repeated down a yellow page, growing stronger with each line', caption: '04 · Fade in', span: 4, ratio: '4/5' },
+      { src: MO('sofa'), alt: 'Post reading That sofa ain’t moooving itself, with two people carrying a blue sofa over a crossing', caption: '05 · Post, sofa', span: 6, ratio: '4/5' },
+      { src: MO('pc'), alt: 'Post reading Your PC’s coming with you, above a photograph of a home desk', caption: '06 · Post, desk', span: 6, ratio: '4/5' },
+      { src: MO('bestie'), alt: 'Coral post reading Moving in with your bestie, with two friends among boxes inside a flower-shaped frame', caption: '07 · Post, bestie', span: 4, ratio: '4/5' },
+      { src: MO('easy'), alt: 'Pale blue post reading Mooovas makes it easy, with a woman unpacking in a flower-shaped frame', caption: '08 · Post, unpacking', span: 4, ratio: '4/5' },
+      { src: MO('new-place'), alt: 'Post reading New Place, loading, over a photograph of open boxes', caption: '09 · Post, new place', span: 4, ratio: '4/5' },
+      { src: MO('station'), alt: 'Mock-up of a station screen reading You pack, we panic-lift, with a mover behind a stack of boxes', caption: '10 · Station screen', span: 6, ratio: '4/5' },
+      { src: MO('boxes'), alt: 'A mover hidden behind a tall stack of boxes, with the Mooovas wordmark across the middle', caption: '11 · Boxes', span: 6, ratio: '4/5' },
+      { src: MO('tote'), alt: 'Mock-up of a blue tote bag with a raised Mooovas wordmark, on coral', caption: '12 · Tote', span: 4, ratio: '4/5' },
+      { src: MO('cap'), alt: 'Mock-up of a blue cap with a raised Mooovas wordmark, on navy', caption: '13 · Cap', span: 4, ratio: '4/5' },
+      { src: MO('we-move'), alt: 'Two people carrying boxes through a doorway, with the words Mooovas and We move on either side', caption: '14 · We move', span: 4, ratio: '4/5' },
     ],
     published: true,
   },

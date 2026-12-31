@@ -480,6 +480,28 @@ html.preloaded .pre { display: none; }
 .seg button:hover { color: var(--fg); }
 .seg button[aria-selected="true"]:hover { color: var(--bg); }
 
+.idx-tools { display: flex; align-items: center; gap: 10px; }
+.sort { position: relative; }
+.sort-btn {
+  width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--rule-2); color: var(--fg-2);
+  transition: color var(--d-fast), border-color var(--d-fast);
+}
+.sort-btn:hover, .sort-btn[aria-expanded="true"] { color: var(--fg); border-color: var(--fg); }
+.sort-btn.on { color: var(--accent); border-color: var(--accent); }
+.sort-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; display: grid; min-width: 200px;
+  padding: 6px; background: var(--bg-raised); border: 1px solid var(--rule-2); border-radius: 14px;
+}
+/* On a phone the bar wraps and the button moves to the left edge. */
+@media (max-width: 760px) { .sort-menu { right: auto; left: 0; } }
+.sort-menu button {
+  min-height: 44px; padding: 0 14px; border-radius: 9px; text-align: left; white-space: nowrap;
+  font-family: var(--f-label); font-size: .85rem; font-weight: 500; color: var(--fg-2);
+  transition: color var(--d-fast), background var(--d-fast);
+}
+.sort-menu button:hover { color: var(--fg); background: var(--bg-inset); }
+.sort-menu button[aria-pressed="true"] { color: var(--accent); }
 .idx { position: relative; }
 
 /* -- LIST view -- */
@@ -558,7 +580,7 @@ html.preloaded .pre { display: none; }
       display: grid; grid-template-rows: auto 1fr auto; opacity: 0; visibility: hidden; transition: opacity .4s var(--e-out), visibility .4s; }
 .lb.on { opacity: 1; visibility: visible; }
 .lb-hd, .lb-ft { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px var(--gut); }
-.lb-stage { display: grid; place-items: center; padding: 0 var(--gut); overflow: hidden; }
+.lb-stage { display: grid; grid-template: 100% / 100%; place-items: center; padding: 0 var(--gut); overflow: hidden; }
 .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .lb-nav { display: flex; gap: 8px; }
 .lb-nav button, .lb-x { min-width: 42px; height: 42px; padding: 0 18px; border: 1px solid var(--rule-2);
@@ -676,6 +698,10 @@ html.preloaded .pre { display: none; }
 .g-8 { grid-column: span 8; } .g-12 { grid-column: span 12; }
 .ar-43 { aspect-ratio: 4/3; } .ar-34 { aspect-ratio: 3/4; }
 .ar-169 { aspect-ratio: 16/9; } .ar-11 { aspect-ratio: 1; }
+.ar-32 { aspect-ratio: 3/2; } .ar-45 { aspect-ratio: 4/5; } .ar-916 { aspect-ratio: 9/16; }
+/* The Play chip sits top right in a gallery, clear of the caption. */
+.gal .tool-chip { bottom: auto; top: clamp(12px, 1.6vw, 22px); }
+.gal figure:hover .tool-chip { background: var(--accent); color: var(--accent-fg); }
 @media (max-width: 760px) { .g-6, .g-4, .g-8 { grid-column: span 12; } .ar-34 { aspect-ratio: 4/3; } }
 
 .mark-stage { background: var(--c-clay); position: relative; overflow: hidden;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Project } from '@/lib/projects';
@@ -8,11 +8,94 @@ import type { Project } from '@/lib/projects';
 type View = 'columns' | 'list' | 'grid';
 const VIEWS: View[] = ['columns', 'list', 'grid'];
 
+type Sort = 'default' | 'name' | 'date';
+const SORTS: { id: Sort; label: string }[] = [
+  { id: 'default', label: 'Original order' },
+  { id: 'name', label: 'Name, A to Z' },
+  { id: 'date', label: 'Date, newest first' },
+];
+
+/** Sorting is stable, so projects from the same year keep their original order. */
+function sortProjects(projects: Project[], sort: Sort) {
+  if (sort === 'name') return [...projects].sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === 'date') return [...projects].sort((a, b) => Number(b.year) - Number(a.year));
+  return projects;
+}
+
+function SortMenu({ sort, onSort }: { sort: Sort; onSort: (s: Sort) => void }) {
+  const [open, setOpen] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (!boxRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      btnRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('focusin', away);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('focusin', away);
+      document.removeEventListener('keydown', key);
+    };
+  }, [open]);
+
+  const current = SORTS.find((s) => s.id === sort)!.label;
+
+  return (
+    <div className="sort" ref={boxRef}>
+      <button
+        ref={btnRef}
+        type="button"
+        className={`sort-btn${sort !== 'default' ? ' on' : ''}`}
+        aria-expanded={open}
+        aria-controls="work-sort"
+        aria-label={`Sort work. Now: ${current}`}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <svg
+          width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+        >
+          <path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" />
+        </svg>
+      </button>
+      {open ? (
+        <div className="sort-menu" id="work-sort" role="group" aria-label="Sort work by">
+          {SORTS.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={sort === s.id}
+              onClick={() => {
+                onSort(s.id);
+                setOpen(false);
+                btnRef.current?.focus();
+              }}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export default function WorkIndex({ projects }: { projects: Project[] }) {
   // Columns every visit. The toggle still switches views for the session, but
   // the choice is deliberately not remembered — the index always opens the same
   // way, for everyone.
   const [view, setView] = useState<View>('columns');
+  const [sort, setSort] = useState<Sort>('default');
+  const sorted = useMemo(() => sortProjects(projects, sort), [projects, sort]);
   const [preview, setPreview] = useState<string | null>(null);
   const floatRef = useRef<HTMLDivElement>(null);
 
@@ -47,22 +130,25 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
         <h2 className="lg" style={{ margin: 0 }}>
           Work<span className="accent">.</span>
         </h2>
-        <div className="seg" role="tablist" aria-label="Work view">
-          {VIEWS.map((v) => (
-            <button
-              key={v}
-              role="tab"
-              aria-selected={view === v}
-              onClick={() => setView(v)}
-            >
-              {v}
-            </button>
-          ))}
+        <div className="idx-tools">
+          <SortMenu sort={sort} onSort={setSort} />
+          <div className="seg" role="tablist" aria-label="Work view">
+            {VIEWS.map((v) => (
+              <button
+                key={v}
+                role="tab"
+                aria-selected={view === v}
+                onClick={() => setView(v)}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       <div className="idx" data-view={view}>
-        {projects.map((p) => (
+        {sorted.map((p) => (
           <Link
             key={p.slug}
             className="idx-item"

@@ -143,8 +143,10 @@ export function Compare({
 
 /* ── gallery + lightbox ──────────────────────────────────────────────── */
 const spanClass = (s: Shot['span']) => `g-${s}`;
-const ratioClass = (r: Shot['ratio']) =>
-  r === '4/3' ? 'ar-43' : r === '3/4' ? 'ar-34' : r === '16/9' ? 'ar-169' : 'ar-11';
+const RATIO: Record<Shot['ratio'], string> = {
+  '4/3': 'ar-43', '3/4': 'ar-34', '16/9': 'ar-169', '1/1': 'ar-11', '3/2': 'ar-32', '4/5': 'ar-45', '9/16': 'ar-916',
+};
+const ratioClass = (r: Shot['ratio']) => RATIO[r];
 
 export function Gallery({ shots }: { shots: Shot[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -188,7 +190,8 @@ export function Gallery({ shots }: { shots: Shot[] }) {
             delay={((i % 3) + 1) as 1 | 2 | 3}
             role="button"
             tabIndex={0}
-            data-cursor="Expand"
+            data-cursor={s.type === 'video' ? 'Play' : 'Expand'}
+            aria-label={s.type === 'video' ? `Play clip. ${s.alt}` : undefined}
             onClick={() => show(i)}
             onKeyDown={(e: ReactKeyboardEvent) => {
               if (e.key === 'Enter' || e.key === ' ') {
@@ -197,7 +200,8 @@ export function Gallery({ shots }: { shots: Shot[] }) {
               }
             }}
           >
-            <Image src={s.src} alt={s.alt} width={1600} height={1200} sizes="(max-width: 760px) 100vw, 60vw" />
+            <Image src={s.poster ?? s.src} alt={s.alt} width={1600} height={1200} sizes="(max-width: 760px) 100vw, 60vw" />
+            {s.type === 'video' ? <span className="tool-chip" aria-hidden="true">Play</span> : null}
             <figcaption>{s.caption}</figcaption>
           </Reveal>
         ))}
@@ -212,14 +216,28 @@ export function Gallery({ shots }: { shots: Shot[] }) {
         </div>
         <div className="lb-stage" onClick={close}>
           {open !== null ? (
-            <Image
-              src={shots[open].src}
-              alt={shots[open].alt}
-              width={1800}
-              height={1350}
-              sizes="100vw"
-              style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%' }}
-            />
+            shots[open].type === 'video' ? (
+              <video
+                key={shots[open].src}
+                src={shots[open].src}
+                poster={shots[open].poster}
+                aria-label={shots[open].alt}
+                controls
+                autoPlay
+                playsInline
+                onClick={(e) => e.stopPropagation()}
+                style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%' }}
+              />
+            ) : (
+              <Image
+                src={shots[open].src}
+                alt={shots[open].alt}
+                width={1800}
+                height={1350}
+                sizes="100vw"
+                style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%' }}
+              />
+            )
           ) : null}
         </div>
         <div className="lb-ft">
