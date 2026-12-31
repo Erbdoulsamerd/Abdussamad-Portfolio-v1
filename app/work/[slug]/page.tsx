@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import Film from '@/components/Film';
 import NextProject from '@/components/NextProject';
 import { ScrollProgress } from '@/components/Chrome';
 import { ChapterNav, Compare, Gallery, Swatches } from '@/components/CaseParts';
@@ -128,6 +129,12 @@ export default async function CaseStudy({ params }: Params) {
               ) : null}
             </div>
           </div>
+
+          {s.film ? (
+            <Reveal>
+              <Film film={s.film} />
+            </Reveal>
+          ) : null}
         </section>
       ))}
 

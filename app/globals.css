@@ -889,6 +889,10 @@ html.preloaded .pre { display: none; }
 /* The live build needs height for its own controls. Close moves to the top left:
    Wired Glass keeps its player top right and its control bar along the bottom. */
 .tool-stage.is-live .tool-chip { right: auto; bottom: auto; left: clamp(12px, 1.6vw, 22px); top: clamp(12px, 1.6vw, 22px); }
+/* A case-study film. `contain`, so full screen on a phone never crops the frame. */
+.film { margin: clamp(30px, 4vw, 52px) 0 0; }
+.film .tool-stage video { object-fit: contain; }
+.film figcaption { margin-top: 12px; }
 @media (max-width: 760px) {
   .tool-stage.is-live { aspect-ratio: auto; height: 78svh; }
 }

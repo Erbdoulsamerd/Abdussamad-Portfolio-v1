@@ -9,6 +9,8 @@ export type Shot = {
 
 export type Swatch = { name: string; hex: string };
 
+export type Film = { src: string; poster: string; alt: string; caption: string };
+
 export type Section = {
   id: string;
   eyebrow: string;
@@ -16,6 +18,8 @@ export type Section = {
   body?: string[];
   quote?: string;
   notes?: { key: string; text: string }[];
+  /** full-width film with sound, below the text */
+  film?: Film;
 };
 
 export type Project = {
@@ -48,6 +52,7 @@ export type Project = {
 const GK = (n: string, ext: 'jpg' | 'png' = 'jpg') => `/assets/img/gk/${n}.${ext}`;
 const AA = (n: string) => `/assets/img/aadil/${n}.jpg`;
 const EN = (n: string) => `/assets/img/enlira/${n}.jpg`;
+const YS = (n: string) => `/assets/img/ysi/${n}.jpg`;
 
 export const projects: Project[] = [
   /* ───────────────────────────── GIDAN KASA ───────────────────────────── */
@@ -334,6 +339,148 @@ export const projects: Project[] = [
       { src: EN('04'), alt: 'Type weight and style grid in cocoa on cream', caption: '06 · Weights', span: 6, ratio: '4/3' },
       { src: EN('06'), alt: 'Enlira identity applied across collateral', caption: '07 · Application', span: 6, ratio: '4/3' },
       { src: EN('02'), alt: 'Enlira brand system layout', caption: '08 · System', span: 12, ratio: '16/9' },
+    ],
+    published: true,
+  },
+  {
+    slug: 'ysi',
+    index: '04',
+    title: 'YSI',
+    strap: 'Find talent. Build talent.',
+    year: '2026',
+    place: 'Sport',
+    tags: ['Brand Identity', 'Kit Design', 'Environmental'],
+    cover: YS('badge-gold'),
+    coverAlt: 'The YSI mark as a raised gold badge on a royal blue shirt',
+    hero: YS('cover'),
+    heroAlt: 'Twenty illustrated jersey patterns side by side, one for each Northern Nigerian state and the FCT',
+    lede:
+      'Yari Sports Initiative looks for young talent across Northern Nigeria in football, boxing and horse racing. I designed the mark, a kit for every state, and the branding for a national final.',
+    accent: '#C7A565',
+    accentFg: '#081B39',
+    meta: [
+      { label: 'Project', value: 'Yari Sports Initiative' },
+      { label: 'Sector', value: 'Sport & youth development' },
+      { label: 'Scope', value: 'Identity · Kits · Stadium branding' },
+      { label: 'Typefaces', value: 'Benathio · Creato Display' },
+      { label: 'Year', value: '2026' },
+    ],
+    sections: [
+      {
+        id: 'intent',
+        eyebrow: 'Intent',
+        heading: ['Three sports.', 'Twenty teams.', 'One name.'],
+        body: [
+          'Yari Sports Initiative runs football, boxing and horse racing across Northern Nigeria. The football alone brings together 19 states and the Federal Capital Territory, and every one of those teams arrives with a history of its own.',
+          'That set the problem. A single uniform would have flattened the places the players come from. Twenty separate designs would have looked like twenty separate tournaments. The identity had to hold still while everything around it changed.',
+        ],
+        quote: 'Every state gets a jersey that is unmistakably its own, and every jersey is unmistakably YSI.',
+        notes: [
+          { key: 'Fixed', text: 'The crest, the wordmark, the cut, the lettering and the numbers.' },
+          { key: 'Free', text: 'Colour, pattern and illustration, drawn from each state.' },
+        ],
+      },
+      {
+        id: 'film',
+        eyebrow: 'The Film',
+        heading: ['Told to stop.', 'Then given', 'a chance.'],
+        body: [
+          'The campaign film follows a footballer, a boxer and a rider. Each of them is told to give the dream up. Then the mark appears as light on a bedroom wall, and the story turns.',
+          'From that point the identity is part of the scenery. It is on the banners at the training ground, the box handed over in the stables and the backdrop at the prize-giving. The closing titles give each sport a colour: blue for football, red for boxing, green for horse racing.',
+        ],
+        film: {
+          src: '/assets/video/ysi-film.mp4',
+          poster: YS('film-poster'),
+          alt: 'A boy sits on his bed, looking at the YSI mark glowing on the wall',
+          caption: 'Campaign film · 2 min · English subtitles',
+        },
+      },
+      {
+        id: 'mark',
+        eyebrow: 'The Mark',
+        heading: ['Three letters,', 'one shape.'],
+        body: [
+          'The symbol is a Y first: bold, directional, leaning forward. Turn it a quarter anticlockwise and the same geometry reads as an S. The upright section on its own is the I. Nothing is added to make the second and third letters appear.',
+          'It works as a bare icon, beside the wordmark, or inside a round crest. That range mattered, because the same mark had to survive a sock, a shirt badge and a stadium roof.',
+        ],
+        notes: [
+          { key: 'Y', text: 'The primary form, and the one people see first' },
+          { key: 'S', text: 'The same shape, turned 90° anticlockwise' },
+          { key: 'I', text: 'The vertical section, standing alone' },
+        ],
+      },
+      {
+        id: 'the-20',
+        eyebrow: 'The 20',
+        heading: ['Not maps.', 'Not flags.', 'Not costumes.'],
+        body: [
+          'The collection is called The 20, Northern Nigeria illustrated. Each kit starts from something the state already owns: a landscape, a building, a craft, an animal. Kano is the indigo of the Kofar Mata dye pits. Bauchi is a Yankari elephant, face on. Abuja is Aso Rock under a burning sky.',
+          'The rule was to avoid turning any jersey into a literal cultural costume. It had to be something a 22-year-old in Kano, Jos, Kaduna or Abuja would want to wear, whether or not they knew the reference.',
+        ],
+        notes: [
+          { key: 'Sokoto', text: 'The Caliphate: palace gate in fine engraved line' },
+          { key: 'Katsina', text: 'The Ancient Minaret: Gobarau, in terracotta red' },
+          { key: 'Kebbi', text: 'The Fishermen: fish and water from the Argungu festival' },
+          { key: 'Benue', text: 'The Food Basket: the black and white of Tiv A’nger cloth' },
+          { key: 'Kogi', text: 'The Confluence: two rivers folding into one' },
+          { key: 'Plateau', text: 'The Land of Rocks: the Jos rock formations' },
+        ],
+      },
+      {
+        id: 'sports',
+        eyebrow: 'Three Sports',
+        heading: ['Each sport', 'gets a colour,', 'not a new brand.'],
+        body: [
+          'Football holds navy and gold. Boxing takes red, with a glove emblem of its own. Horse racing takes green, and its long-sleeved shirts run through twenty flat colours so riders can be told apart from the far side of a track.',
+          'Staff wear follows the same code. Heads of sport wear their sport’s colour, and each department has its own pairing, so anyone at a venue can find the right person without asking.',
+        ],
+      },
+      {
+        id: 'finale',
+        eyebrow: 'The Finale',
+        heading: ['A stadium,', 'dressed before', 'it was printed.'],
+        body: [
+          'The football final was planned for the Moshood Abiola National Stadium in Abuja. The venue was modelled in 3D from drone footage and site photographs, so that every band, flag and backdrop could be judged in place before anything went to print.',
+          'The artwork was cut back to blue, navy and white so it would carry across a full stadium. The print brief then listed each item with its size, its quantity, and whether that size had been measured on site or only assumed.',
+        ],
+        notes: [
+          { key: '518 m', text: 'Upper-tier band, in 18 lengths' },
+          { key: '552 m', text: 'Drop-downs under the roof, 32 in all' },
+          { key: '38', text: 'Pitch-side boards around the track' },
+          { key: '90', text: 'Feather flags' },
+        ],
+      },
+    ],
+    palette: [
+      { name: 'YSI Gold', hex: '#C7A565' },
+      { name: 'Navy', hex: '#081B39' },
+      { name: 'Royal', hex: '#02407B' },
+      { name: 'Red', hex: '#E91824' },
+      { name: 'White', hex: '#FFFFFF' },
+    ],
+    paletteNote:
+      'Navy and gold are the constant. Royal blue and red give the mark some range, and the twenty state kits bring every other colour with them.',
+    shots: [
+      { src: YS('cover'), alt: 'Twenty jersey patterns in two rows, from Aso Rock and indigo cloth to flamingos and river water', caption: '01 · The 20, every state pattern', span: 12, ratio: '16/9' },
+      { src: YS('badge-gold'), alt: 'Mock-up of the YSI mark as a raised gold badge on royal blue fabric', caption: '02 · The mark', span: 4, ratio: '3/4' },
+      { src: YS('emblem'), alt: 'Round Yari Sports Initiative crest in navy on white', caption: '03 · The crest', span: 4, ratio: '3/4' },
+      { src: YS('socks'), alt: 'Mock-up of pale blue sports socks carrying the YSI mark at the ankle', caption: '04 · Socks', span: 4, ratio: '3/4' },
+      { src: YS('wordmark'), alt: 'Yari Sports Initiative symbol and wordmark in gold on white', caption: '05 · The wordmark', span: 6, ratio: '4/3' },
+      { src: YS('bag'), alt: 'Mock-up of a kit bag covered in the YSI star pattern on a changing room bench', caption: '06 · Kit bag', span: 6, ratio: '4/3' },
+      { src: YS('kit-kano'), alt: 'Mock-up of the Kano kit, front and back, in layered indigo with a woven dash pattern', caption: '07 · Kano, The Indigo City', span: 6, ratio: '4/3' },
+      { src: YS('kit-abuja'), alt: 'Mock-up of the Abuja kit, front and back, fading from purple to orange with Aso Rock in line', caption: '08 · Abuja, The Capital', span: 6, ratio: '4/3' },
+      { src: YS('kit-plateau'), alt: 'Mock-up of the Plateau kit, front and back, with curved gold and blue stripes above rock formations', caption: '09 · Plateau, The Land of Rocks', span: 6, ratio: '4/3' },
+      { src: YS('kit-bauchi'), alt: 'Mock-up of the Bauchi kit, front and back, with a white elephant face brushed over bright blue', caption: '10 · Bauchi, The Wildlife State', span: 6, ratio: '4/3' },
+      { src: YS('kit-sokoto'), alt: 'Mock-up of the Sokoto kit, front and back, in sand gold with an engraved palace gate', caption: '11 · Sokoto, The Caliphate', span: 6, ratio: '4/3' },
+      { src: YS('kit-benue'), alt: 'Mock-up of the Benue kit, front and back, in black and white woven stripes with gold trim', caption: '12 · Benue, The Food Basket', span: 6, ratio: '4/3' },
+      { src: YS('boxing-red'), alt: 'Mock-up of a red pinstripe boxing vest with the Yari Boxing glove emblem on the back', caption: '13 · Boxing, away', span: 8, ratio: '4/3' },
+      { src: YS('boxing-cream'), alt: 'Mock-up of a cream boxing vest with a navy knotted band and gold trim', caption: '14 · Boxing, home', span: 4, ratio: '3/4' },
+      { src: YS('racing'), alt: 'Twenty long-sleeved horse racing shirts, each in a different flat colour', caption: '15 · Horse racing, twenty colours', span: 12, ratio: '16/9' },
+      { src: YS('staff-football'), alt: 'Mock-up of a navy staff shirt reading Head of Football in gold', caption: '16 · Staff, football', span: 4, ratio: '4/3' },
+      { src: YS('staff-boxing'), alt: 'Mock-up of a red staff shirt reading Head of Boxing in white', caption: '17 · Staff, boxing', span: 4, ratio: '4/3' },
+      { src: YS('staff-racing'), alt: 'Mock-up of a green staff shirt reading Head of Horse Racing in gold', caption: '18 · Staff, horse racing', span: 4, ratio: '4/3' },
+      { src: YS('finale-stage'), alt: 'Mock-up of the Grand Finale stage in blue and navy in front of the main stand', caption: '19 · Finale stage, mock-up', span: 6, ratio: '1/1' },
+      { src: YS('finale-wide'), alt: 'Mock-up of the Abuja stadium with roof banners, upper-tier band, flags and stage in place', caption: '20 · National Stadium, mock-up', span: 6, ratio: '1/1' },
     ],
     published: true,
   },
